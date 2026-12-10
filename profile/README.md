@@ -13,7 +13,7 @@
 
 | Name                                                                                                                                                  | Description                                                          |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [alpine-standard-3.24.3-loongarch64.iso](https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/loongarch64/alpine-standard-3.24.3-loongarch64.iso)     | Alpine as it was intended. Just enough to get you started.           |
+| [alpine-standard-3.25.0-loongarch64.iso](https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/loongarch64/alpine-standard-3.25.0-loongarch64.iso)     | Alpine as it was intended. Just enough to get you started.           |
 | [debian-testing-loong64-netinst.iso](https://cdimage.debian.org/cdimage/daily-builds/daily/current/loong64/iso-cd/debian-testing-loong64-netinst.iso) | Contains installer images for the non-release "ports" architectures. |
 
 You can use **[Docker](https://docs.docker.com/get-started/get-docker/)** for quick deployment.
