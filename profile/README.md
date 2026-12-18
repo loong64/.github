@@ -25,6 +25,8 @@ docker run --privileged --rm tonistiigi/binfmt --install all
 docker run --rm --platform linux/loong64 -it ghcr.io/loong64/alpine:3.24 sh
 # Debian
 docker run --rm --platform linux/loong64 -it ghcr.io/loong64/debian:trixie-slim bash
+# Ubuntu
+docker run --rm --platform linux/loong64 -it ghcr.io/loong64/ubuntu:26.04 bash
 ```
 
 ### Debian Packages
