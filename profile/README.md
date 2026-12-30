@@ -29,49 +29,29 @@ docker run --rm --platform linux/loong64 -it ghcr.io/loong64/debian:trixie-slim 
 docker run --rm --platform linux/loong64 -it ghcr.io/loong64/ubuntu:26.04 bash
 ```
 
-### Debian Packages
+### AMD Rocm
 
-Install Debian packages from the **[repository](https://github.com/loong64/repo)**.
+Install AMD Rocm packages from the **[repository](https://github.com/loong64/TheRock)**.
+
+- https://amd.loong64.com/
 
 ```sh
-# Add the GPG key:
-sudo apt-get update
-sudo apt-get install ca-certificates curl
+## RedHat (RPM)
+# /etc/yum.repos.d/rocm.repo
+[rocm]
+name=ROCm
+baseurl=https://amd.loong64.com/stable/rocm/core/packages/rhel8/loongarch64/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://amd.loong64.com/stable/rocm/gpg/packages.gpg
 
-# sudo curl -fsSL "https://mirrors.loong64.com/debian-loong64-archive-keyring.gpg" -o /usr/share/keyrings/debian-loong64-archive-keyring.gpg
-sudo curl -fsSL "https://loong64.github.io/repo/debian/debian-loong64-archive-keyring.gpg" -o /usr/share/keyrings/debian-loong64-archive-keyring.gpg
-sudo chmod a+r /usr/share/keyrings/debian-loong64-archive-keyring.gpg
-
-# Add the repository:
-echo \
-  "deb [arch=loong64 signed-by=/usr/share/keyrings/debian-loong64-archive-keyring.gpg] https://loong64.github.io/repo/debian trixie main" | \
-  sudo tee /etc/apt/sources.list.d/debian-loong64-repo.list > /dev/null
-
-# Install packages:
-sudo apt update
-sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+## Debian (APT)
+# mkdir -p /etc/apt/keyrings
+# curl -fsSL https://amd.loong64.com/stable/rocm/gpg/packages.gpg -o /etc/apt/keyrings/rocm-loong64.gpg 
+# /etc/apt/sources.list.d/rocm.list
+deb [signed-by=/etc/apt/keyrings/rocm-loong64.gpg] https://amd.loong64.com/stable/rocm/core/packages/debian13 stable main
 ```
-
-<details>
-
-<summary>Package list ...</summary>
-
-- https://loong64.github.io/repo/debian
-- https://mirrors.loong64.com/debian-loong64
-
-| Package Name              | Install Command                                     | Description                                    |
-| ------------------------- | --------------------------------------------------- | ---------------------------------------------- |
-| gh                        | `sudo apt install gh`                               | GitHub's official command line tool            |
-| containerd.io             | `sudo apt install containerd.io`                    | An open and reliable container runtime         |
-| docker-buildx-plugin      | `sudo apt install docker-buildx-plugin`             | Docker Buildx CLI plugin                       |
-| docker-ce                 | `sudo apt install docker-ce`                        | Docker Engine                                  |
-| docker-ce-cli             | `sudo apt install docker-ce-cli`                    | Docker CLI                                     |
-| docker-ce-rootless-extras | `sudo apt install docker-ce-rootless-extras`        | Rootless support for Docker                    |
-| docker-compose-plugin     | `sudo apt install docker-compose-plugin`            | Docker Compose (V2) plugin for the Docker CLI  |
-
-</details>
-
-More packages will be added ...
 
 ## Docker
 
@@ -185,6 +165,8 @@ More packages will be added ...
 | [Tauri](https://github.com/loong64/tauri)                                      | <a href="https://github.com/loong64/tauri"><img alt="Tauri" src="https://img.shields.io/github/release/loong64/tauri.svg"/></a>                                      | Build smaller, faster, and more secure desktop and mobile applications with a web frontend.               |
 | [Next.js](https://github.com/loong64/next.js)                                  | <a href="https://github.com/loong64/next.js"><img alt="Next.js" src="https://img.shields.io/github/release/loong64/next.js.svg"/></a>                                | The React Framework.                                                                                      |
 | [Vite+](https://github.com/loong64/vite-plus)                                  | <a href="https://github.com/loong64/vite-plus"><img alt="Vite+" src="https://img.shields.io/github/release/loong64/vite-plus.svg"/></a>                              | Vite+ is the unified toolchain and entry point for web development.                                       |
+| [DeepSeek Harness](https://github.com/loong64/deepseek-harness)                | <a href="https://github.com/loong64/deepseek-harness"><img alt="DeepSeek Harness" src="https://img.shields.io/github/release/loong64/deepseek-harness.svg"/></a>     | DeepSeek Harness: Everything is a Plugin.                                                                 |
+| [codebuddy-code](https://github.com/loong64/codebuddy-code)                    | <a href="https://github.com/loong64/codebuddy-code"><img alt="CodeBuddy Code" src="https://img.shields.io/github/release/loong64/codebuddy-code.svg"/></a>           | WorkBuddy Code CLI is an intelligent programming tool based on Tencent Cloud AI technology.               |
 
 ### Applications
 
@@ -202,6 +184,7 @@ More packages will be added ...
 | [Nydus](https://github.com/loong64/nydus)                                      | <a href="https://github.com/loong64/nydus"><img alt="Nydus" src="https://img.shields.io/github/release/loong64/nydus.svg"/></a>                                      | Dragonfly image service.                                                                                  |
 | [DuckDB](https://github.com/loong64/duckdb)                                    | <a href="https://github.com/loong64/duckdb"><img alt="DuckDB" src="https://img.shields.io/github/release/loong64/duckdb.svg"/></a>                                   | DuckDB is an analytical in-process SQL database management system.                                        |
 | [Immich](https://github.com/loong64/immich)                                    | <a href="https://github.com/loong64/immich"><img alt="Immich" src="https://img.shields.io/github/release/loong64/immich.svg"/></a>                                   | High performance self-hosted photo and video management solution.                                         |
+| [Codex](https://github.com/loong64/codex)                                      | <a href="https://github.com/loong64/codex"><img alt="Codex" src="https://img.shields.io/github/release/loong64/codex.svg"/></a>                                      | Lightweight coding agent that runs in your terminal.                                                      |
 
 ## Links
 
